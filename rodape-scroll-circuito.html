@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Circuito MT 2026 • Rodapé e Resultados</title>
+  <title>Copa Show 2026 • Rodapé e Resultados</title>
   <style>
     :root{--amarelo:#ffd43b;--ouro:#d9b943;--verde:#21d18d;--texto:#fff;--muted:rgba(255,255,255,.72);--duracao:72s}
     *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
@@ -57,18 +57,18 @@
 <body class="modo-rodape">
   <img class="overlay-image" id="overlayImage" alt="">
   <div id="youtubePlayerHost" style="position:fixed;left:0;top:0;width:200px;height:200px;opacity:.001;pointer-events:none;z-index:-1" aria-hidden="true"><div id="youtubePlayer"></div></div>
-  <footer class="ticker" aria-label="Classificação do Circuito MT 2026"><div class="viewport"><div class="track"><div class="group" id="groupA"></div><div class="group" id="groupB" aria-hidden="true"></div></div></div></footer>
-  <section class="results-dock" aria-live="polite" aria-label="Resultados do Circuito MT 2026">
+  <footer class="ticker" aria-label="Classificação da Copa Show 2026"><div class="viewport"><div class="track"><div class="group" id="groupA"></div><div class="group" id="groupB" aria-hidden="true"></div></div></div></footer>
+  <section class="results-dock" aria-live="polite" aria-label="Resultados da Copa Show 2026">
     <div class="cards" id="cards"></div>
-    <footer class="dock-foot"><span class="event">Circuito MT 2026 • Etapa 4 • Cuiabá</span><span class="support">Realização BolicheMT - Transmissão TBF300 Sports</span></footer>
+    <footer class="dock-foot"><span class="event">Copa Show 2026 • 12 e 13/12/2026</span><span class="support">Realização BolicheMT - Transmissão TBF300 Sports</span></footer>
   </section>
   <script>
     (()=>{
       "use strict";
-      const BUILD_ID="20261108-circuito-etapa4-finais-jogo1-v1";
+      const BUILD_ID="20261130-copa-show-592-v1";
       const params=new URLSearchParams(window.location.search);
       const numeroPositivo=(nome,padrao,minimo)=>{const valor=Number(params.get(nome));return Number.isFinite(valor)&&valor>=minimo?valor:padrao};
-      const CONFIG={evento:params.get("evento")||"591",dia:params.get("dia")||"auto",apiBase:(params.get("api")||"https://noisy-sea-5a8a.rverao1.workers.dev").replace(/\/$/,""),refreshMs:Math.max(10000,Number(params.get("refresh"))||30000),duracao:Math.max(20,Number(params.get("duracao"))||72),placarMs:180000,forcarPlacar:params.get("preview")==="placar"||params.get("modo")==="placar",testeVisual:params.get("testeVisual")==="1"||params.get("preview")==="placar"};
+      const CONFIG={evento:params.get("evento")||"592",dia:params.get("dia")||"auto",apiBase:(params.get("api")||"https://noisy-sea-5a8a.rverao1.workers.dev").replace(/\/$/,""),refreshMs:Math.max(10000,Number(params.get("refresh"))||30000),duracao:Math.max(20,Number(params.get("duracao"))||72),placarMs:180000,forcarPlacar:params.get("preview")==="placar"||params.get("modo")==="placar",testeVisual:params.get("testeVisual")==="1"||params.get("preview")==="placar"};
       document.documentElement.style.setProperty("--duracao",`${CONFIG.duracao}s`);
       const CATEGORIAS=[{key:"masculino-1",nome:"1ª Divisão Masculina"},{key:"masculino-2",nome:"2ª Divisão Masculina"},{key:"feminino",nome:"1ª Divisão Feminina"}];
       const CLASSIFICACAO_ETAPA_2={
@@ -218,15 +218,6 @@
         const itens=atletas.map((atleta,index)=>{const complemento=`${atleta.total} pontos • média ${formatarMedia(atleta.media)}`;return `<span class="ranking"><span class="position">${escapeHtml(atleta.posicao||index+1)}º</span><span class="athlete">${escapeHtml(atleta.atleta)}</span><span class="details">${escapeHtml(complemento)}</span></span><span class="separator"></span>`}).join("");
         return `<span class="category">${escapeHtml(resultado.categoria.nome)} • ${escapeHtml(origem)}</span><span class="separator"></span>${itens}`
       }
-      function renderizarConfrontosFinais(){
-        const mensagens=[
-          "FINAIS • 1ª DIVISÃO MASCULINA • SEMIFINAL • MELHOR DE 3 • JOGO 1: MOREIRA ÁVILA 169 x 201 MICHEL BELMONTE • SÉRIE: MICHEL BELMONTE 1 x 0",
-          "FINAIS • 2ª DIVISÃO MASCULINA • SEMIFINAL • MELHOR DE 3 • JOGO 1: CÉLIO BELMONTE 213 x 172 GILBERTO RIBEIRO • SÉRIE: CÉLIO BELMONTE 1 x 0",
-          "FINAIS • DIVISÃO FEMININA • SEMIFINAL • MELHOR DE 3 • JOGO 1: EDNEIA MIRANDA SAGA 143 x 130 JOSELIA MORENO • SÉRIE: EDNEIA MIRANDA SAGA 1 x 0",
-          "FINAIS • FORMATO MELHOR DE 3 PARTIDAS • AVANÇA À FINAL QUEM VENCER 2 PARTIDAS"
-        ];
-        return mensagens.map(texto=>`<span class="credits">${escapeHtml(texto)}</span><span class="separator"></span>`).join("");
-      }
       function aplicarPosicaoScroll(){
         const offset=Math.max(-120,Math.min(240,Number(controle.scrollOffsetY)||0));
         const ticker=document.querySelector(".ticker");
@@ -249,16 +240,12 @@
         const temResultados=resultadosAtuais.some(resultado=>resultado.live&&!resultado.demo&&resultado.atletas.length>0);
         const apoio=`<span class="credits">Realização BolicheMT • Apoio SECEL-MT • Transmissão TBF300 Sports</span><span class="separator"></span>`;
         const fallback=[
-          "CIRCUITO MT 2026 • 4ª ETAPA • CUIABÁ • 07 E 08/11 • BOLICHE BEIRA RIO • TRANSMISSÃO TBF300 SPORTS",
-          "30 ATLETAS CONFIRMADOS • MASCULINO A: 13 • MASCULINO B: 9 • FEMININO: 8",
-          "FINAIS • MODELO STEPLADDER PWBA • JOGO 1: 4º x 3º • JOGO 2: VENCEDOR DO JOGO 1 x 2º • JOGO 3: VENCEDOR DO JOGO 2 x 1º • MELHOR DE 3 PARTIDAS",
-          "REGRAS DAS FINAIS • AS TRÊS DIVISÕES DISPUTAM CADA FASE SIMULTANEAMENTE • A PRÓXIMA FASE SÓ COMEÇA APÓS A CONCLUSÃO DAS TRÊS DIVISÕES • QUEM VENCER POR 2 A 0 AGUARDA OS DEMAIS CONFRONTOS • EMPATE NA PARTIDA: VITÓRIA DO MELHOR CLASSIFICADO NO RANKING DO CIRCUITO",
-          "RANKING APÓS A 3ª ETAPA • MASCULINO A • 1º MATHEUS VERÃO 240 • 2º ANTONIO TOLEDO 225 • 3º GUI PONCE 180 • 4º MOREIRA ÁVILA 175 • 5º MICHEL BELMONTE 155 • 6º NILO PONCE 135 • 7º ROMILDO SOUZA 110 • 8º THIAGO WANDSCHER 85",
-          "RANKING APÓS A 3ª ETAPA • MASCULINO B • 1º GUSTAVO BUZELLE 250 • 2º GILBERTO RIBEIRO 225 • 3º NELSON SAGA 205 • 4º NELSON MARQUES 195 • 5º RONALDO OLIVEIRA 180 • 6º CÉLIO BELMONTE 155 • 7º ADELMO NOIMANN 125 • 8º GUILHERME SCHEER 110",
-          "RANKING APÓS A 3ª ETAPA • FEMININO • 1ª RAQUEL TENUTA 285 • 2ª EDNÉIA MIRANDA SAGA 205 • 3ª JOSÉLIA MORENO 165 • 4ª AGDA NOGUEIRA 150 • 5ª DANIELLE LEDUR 145 • 6ª ADRIANA TAVEIRA 100 • 7ª TEREZA BELMONTE 60 • 8ª BET TEIXEIRA 55"
+          "COPA SHOW 2026 • EVENTO 592 • 12 E 13/12/2026 • TRANSMISSÃO TBF300 SPORTS",
+          "COPA SHOW 2026 • RESULTADOS E CLASSIFICAÇÃO AO VIVO DIRETO DO BOLICHE BRASIL",
+          "REALIZAÇÃO • FEDERAÇÃO DE BOLICHE DE MATO GROSSO • APOIO SECEL-MT • TRANSMISSÃO TBF300 SPORTS",
+          "ACOMPANHE A COPA SHOW 2026 • DOIS DIAS DE COMPETIÇÃO • 12 E 13 DE DEZEMBRO"
         ].map(texto=>`<span class="credits">${escapeHtml(texto)}</span><span class="separator"></span>`).join("");
-        const confrontos=renderizarConfrontosFinais();
-        const conteudo=confrontos+apoio;
+        const conteudo=temResultados?resultadosAtuais.map(renderizarCategoriaTicker).join("")+apoio:fallback+apoio;
         const mensagem=controle.message?`<span class="credits">${escapeHtml(controle.message)}</span><span class="separator"></span>`:"";
         const final=mensagem&&controle.messageMode==="replace"?mensagem+apoio:conteudo+mensagem;
         const mudouConteudo=final!==tickerSignature;
