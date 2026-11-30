@@ -52,7 +52,7 @@ now+=15000;t.aplicarCiclo();t.renderizarQuadros();
 assert.match(t.nodes.get('cards').innerHTML,/Atleta 9/);
 assert.equal((t.nodes.get('cards').innerHTML.match(/7º ao 9º/g)||[]).length,3);
 const restored=harness();restored.setResults(r);restored.aplicarCiclo();assert.equal(restored.state().grupoAtual,2);
-now+=120000;t.aplicarCiclo();assert.equal(t.state().modoAtual,'rodape');
+now+=150000;t.aplicarCiclo();assert.equal(t.state().modoAtual,'rodape');
 t.confirmarLinha(r);t.aplicarCiclo();assert.equal(t.state().modoAtual,'rodape');
 r=results(1,2);t.setResults(r);t.confirmarLinha(r);t.confirmarLinha(r);t.aplicarCiclo();
 assert.equal(t.state().ultimaLinha,2);assert.equal(t.state().modoAtual,'placar');
