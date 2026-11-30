@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<header><div><div class="brand">TBF300 SPORTS · CIRCUITO MT 2026</div><h1>Central de Controle</h1><p class="small">Etapa 4 · Cuiabá · 07 e 08/11</p></div><span class="pill" id="connection"><span class="dot"></span><span>Conectando</span></span></header>
+<header><div><div class="brand">TBF300 SPORTS · COPA SHOW 2026</div><h1>Central de Controle</h1><p class="small">Evento 592 · 12 e 13/12/2026</p></div><span class="pill" id="connection"><span class="dot"></span><span>Conectando</span></span></header>
 <main>
  <div id="notice" class="notice" role="status" aria-live="polite">Conferindo conexão com o Worker…</div>
  <section id="loginCard" class="card login"><div class="label">Acesso protegido</div><h2>Comande a transmissão</h2><p>Use a senha exclusiva da Central. Nenhum token de Cloudflare ou GitHub deve ser informado aqui.</p><form id="loginForm"><label for="password">Senha da Central</label><input id="password" type="password" autocomplete="current-password" minlength="16" maxlength="256" required><div class="actions"><button class="primary" type="submit">Entrar</button></div></form><p class="small" id="setupHelp">Se o acesso ainda não estiver configurado, cadastre o segredo CENTRAL_PASSWORD no Worker.</p></section>
@@ -30,10 +30,10 @@
    </div><p class="small warning">Sem resultados oficiais, o placar mantém o rodapé ativo. O modo manual não altera os resultados nem o Prism.</p>
    <div class="metrics"><div class="metric"><strong id="revision">—</strong><span>Comando atual</span></div><div class="metric"><strong id="sources">—</strong><span>Fontes conectadas</span></div><div class="metric"><strong id="ack">—</strong><span>Confirmaram o comando</span></div></div><p id="sourceDetail" class="small">Aguardando fontes.</p>
   </section>
-  <section class="card"><div class="label">Comunicação</div><h2>Mensagem no rodapé</h2><p class="small">Avisos de pista, intervalos, classificação ou comunicados da Etapa 4.</p><label for="message">Texto</label><textarea id="message" maxlength="400" placeholder="Ex.: Etapa 4 • Cuiabá • Acompanhe a classificação ao vivo!"></textarea><div class="counter" id="counter">0 / 400</div><label for="messageMode">Como exibir</label><select id="messageMode"><option value="append">Acrescentar aos resultados</option><option value="replace">Substituir os resultados pela mensagem</option></select><p class="small">Os créditos de realização, apoio e transmissão permanecem no scroll.</p><div class="label" style="margin-top:18px">Mensagens rápidas</div>
+  <section class="card"><div class="label">Comunicação</div><h2>Mensagem no rodapé</h2><p class="small">Avisos de pista, intervalos, classificação ou comunicados da Copa Show.</p><label for="message">Texto</label><textarea id="message" maxlength="400" placeholder="Ex.: Copa Show 2026 • Acompanhe a classificação ao vivo!"></textarea><div class="counter" id="counter">0 / 400</div><label for="messageMode">Como exibir</label><select id="messageMode"><option value="append">Acrescentar aos resultados</option><option value="replace">Substituir os resultados pela mensagem</option></select><p class="small">Os créditos de realização, apoio e transmissão permanecem no scroll.</p><div class="label" style="margin-top:18px">Mensagens rápidas</div>
 <div class="actions" id="messagePresets">
-  <button class="secondary preset" type="button" data-message="CIRCUITO MT 2026 • ETAPA 4 • CUIABÁ • 07 E 08/11">Etapa 4</button>
-  <button class="secondary preset" type="button" data-message="ACOMPANHE AO VIVO OS RESULTADOS DA 4ª ETAPA DO CIRCUITO MT 2026">Resultados</button>
+  <button class="secondary preset" type="button" data-message="COPA SHOW 2026 • 12 E 13/12/2026">Copa Show</button>
+  <button class="secondary preset" type="button" data-message="ACOMPANHE AO VIVO OS RESULTADOS DA COPA SHOW 2026">Resultados</button>
   <button class="secondary preset" type="button" data-message="BOLICHEMT • CIRCUITO MT 2026 • ETAPA 4 • CUIABÁ">BolicheMT</button>
   <button class="secondary preset" type="button" data-message="TRANSMISSÃO TBF300 SPORTS • CIRCUITO MT 2026">Transmissão</button>
 </div>
