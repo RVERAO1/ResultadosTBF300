@@ -1,3 +1,4 @@
+// Copa Show 2026 · Evento 592
 import { routeControl } from "./central-control.js";
 export { CentralControl } from "./central-control.js";
 const API_BASE = "https://restboliche.bigmidia.com/cbbol/api";
