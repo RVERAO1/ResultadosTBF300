@@ -40,3 +40,5 @@ global.crypto=webcrypto;
  for(let i=0;i<5;i++)await central.fetch(req('login','POST',{password:'wrong'}));response=await central.fetch(req('login','POST',{password:secret}));assert.equal(response.status,429);
  console.log('OK: autenticação, segredo ausente, limite de tentativas, revisão concorrente, persistência, validação, upload, heartbeat e comandos protegidos.');
 })().catch(error=>{console.error(error);process.exitCode=1});
+
+// Estado da Copa Show usa instância dedicada no routeControl.
