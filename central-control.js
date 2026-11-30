@@ -35,7 +35,7 @@ function validatePatch(body){
 export async function routeControl(request,env){
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
   if(!env.CONTROL)return reply({error:'Central não configurada.',...DEFAULT},503);
-  return env.CONTROL.get(env.CONTROL.idFromName('circuito-transmissao')).fetch(request);
+  return env.CONTROL.get(env.CONTROL.idFromName('copa-show-592')).fetch(request);
 }
 export class CentralControl {
   constructor(ctx,env){this.ctx=ctx;this.env=env;this.clients=new Map();this.rate=new Map()}
