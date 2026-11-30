@@ -1,7 +1,7 @@
 import { routeControl } from "./central-control.js";
 export { CentralControl } from "./central-control.js";
 const API_BASE = "https://restboliche.bigmidia.com/cbbol/api";
-const EVENTO_PADRAO = "591";
+const EVENTO_PADRAO = "592";
 const DIAS_EVENTO = [1, 2];
 const CACHE_TTL_MS = 5000;
 const FETCH_TIMEOUT_MS = 20000;
@@ -35,9 +35,9 @@ export default {
           ok: true,
           service: "TBF300 Circuito MT Proxy",
           event: Number(EVENTO_PADRAO),
-          stage: 4,
-          location: "Cuiabá",
-          dates: ["2026-11-07", "2026-11-08"],
+          stage: "Copa Show",
+          location: "Mato Grosso",
+          dates: ["2026-12-12", "2026-12-13"],
           status: "online",
           endpoints: [
             `/api/top?evento=${EVENTO_PADRAO}&categoria=masculino-1&dia=auto&limite=5`,
