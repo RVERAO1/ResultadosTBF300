@@ -16,7 +16,7 @@
     body.controle-oculto .ticker,body.controle-oculto .results-dock,body.controle-oculto .overlay-image{opacity:0!important;visibility:hidden!important;pointer-events:none}
     .ticker{position:fixed;right:0;bottom:0;left:0;z-index:10;height:94px;display:flex;align-items:center;overflow:hidden;color:var(--texto);background:transparent;opacity:1;visibility:visible;transform:translate3d(0,0,0);transition:opacity .25s ease,transform .25s ease,visibility .25s}
     body.modo-placar .ticker{opacity:0;visibility:hidden;pointer-events:none}
-    body.overlay-ativo .ticker{display:none!important}
+    body.overlay-ativo .ticker{display:flex!important;opacity:1!important;visibility:visible!important}
     .viewport{display:flex;align-items:center;width:100%;height:88px;overflow:hidden}
     .track{display:inline-flex;align-items:center;width:max-content;min-width:max-content;white-space:nowrap;will-change:transform;transform:translate3d(0,0,0);animation:none}
     .track.running{animation:scroll var(--duracao) linear infinite!important;animation-play-state:running!important}
@@ -65,7 +65,7 @@
   <script>
     (()=>{
       "use strict";
-      const BUILD_ID="20261130-copa-show-592-v1";
+      const BUILD_ID="20261130-copa-show-592-scroll-overlay-v2";
       const params=new URLSearchParams(window.location.search);
       const numeroPositivo=(nome,padrao,minimo)=>{const valor=Number(params.get(nome));return Number.isFinite(valor)&&valor>=minimo?valor:padrao};
       const CONFIG={evento:params.get("evento")||"592",dia:params.get("dia")||"auto",apiBase:(params.get("api")||"https://noisy-sea-5a8a.rverao1.workers.dev").replace(/\/$/,""),refreshMs:Math.max(10000,Number(params.get("refresh"))||30000),duracao:Math.max(20,Number(params.get("duracao"))||72),placarMs:180000,forcarPlacar:params.get("preview")==="placar"||params.get("modo")==="placar",testeVisual:params.get("testeVisual")==="1"||params.get("preview")==="placar"};
@@ -144,7 +144,7 @@
         };
         const ocultarTicker=()=>{
           document.body.classList.add("overlay-ativo");
-          if(ticker)ticker.style.display="none";
+          if(ticker){ticker.style.display="flex";aplicarPosicaoScroll()}
         };
         if(!controle.overlayEnabled||!controle.overlayUrl){
           imagem.style.display="none";
@@ -238,9 +238,9 @@
       }
       function renderizarTicker(){
         const temResultados=resultadosAtuais.some(resultado=>resultado.live&&!resultado.demo&&resultado.atletas.length>0);
-        const apoio=`<span class="credits">Realização BolicheMT • Apoio SECEL-MT • Transmissão TBF300 Sports</span><span class="separator"></span>`;
+        const apoio=`<span class="credits">COPA SHOW 2026 • Federação de Boliche de Mato Grosso • Apoio SECEL-MT • Transmissão TBF300 Sports</span><span class="separator"></span>`;
         const fallback=[
-          "COPA SHOW 2026 • EVENTO 592 • 12 E 13/12/2026 • TRANSMISSÃO TBF300 SPORTS",
+          "COPA SHOW 2026 • 12 E 13/12/2026 • TRANSMISSÃO TBF300 SPORTS",
           "COPA SHOW 2026 • RESULTADOS E CLASSIFICAÇÃO AO VIVO DIRETO DO BOLICHE BRASIL",
           "REALIZAÇÃO • FEDERAÇÃO DE BOLICHE DE MATO GROSSO • APOIO SECEL-MT • TRANSMISSÃO TBF300 SPORTS",
           "ACOMPANHE A COPA SHOW 2026 • DOIS DIAS DE COMPETIÇÃO • 12 E 13 DE DEZEMBRO"
