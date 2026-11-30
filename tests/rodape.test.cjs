@@ -84,3 +84,6 @@ assert.ok(html.includes('Copa Show 2026'),'Fonte deve estar identificada como Co
 assert.ok(html.includes('evento:params.get("evento")||"592"'),'Fonte deve usar evento 592 por padrão');
 
 assert.ok(!html.includes('EVENTO 592'),'Rodape nao deve exibir Evento 592');
+
+assert.ok(html.includes('scrollInsetLeft'),'Fonte deve suportar margem esquerda do scroll');
+assert.ok(html.includes('scrollInsetRight'),'Fonte deve suportar margem direita do scroll');
