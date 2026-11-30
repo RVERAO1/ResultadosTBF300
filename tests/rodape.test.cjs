@@ -66,7 +66,7 @@ t.setControl({mode:'auto',message:'<script>alert(1)</script>',messageMode:'repla
 assert.ok(t.nodes.get('groupA').innerHTML.includes('&lt;script&gt;'));
 assert.ok(!t.nodes.get('groupA').innerHTML.includes('<script>'));
 t.setControl({overlayEnabled:true,overlayUrl:'https://example.com/test.png'});t.aplicarImagem();
-t.nodes.get('overlayImage').onload();assert.equal(t.nodes.get('overlayImage').style.display,'block');
+t.nodes.get('overlayImage').onload();assert.equal(t.nodes.get('overlayImage').style.display,'block');assert.equal(t.nodes.get('.ticker').style.display,'flex');
 t.setControl({overlayEnabled:false});t.aplicarImagem();assert.equal(t.nodes.get('overlayImage').style.display,'none');
 t.setControl({overlayEnabled:true});t.aplicarImagem();assert.equal(t.nodes.get('overlayImage').style.display,'block');
 console.log('OK: ausência, linha incompleta, falha API, lista truncada, dias 1/2, confirmação dupla, 3 minutos, paginação 15s, atleta 9, sincronização, recarga e sem repetição.');
@@ -82,3 +82,5 @@ assert.ok(html.includes('mudouConteudo'), 'Ticker não deve reiniciar sem mudan�
 
 assert.ok(html.includes('Copa Show 2026'),'Fonte deve estar identificada como Copa Show 2026');
 assert.ok(html.includes('evento:params.get("evento")||"592"'),'Fonte deve usar evento 592 por padrão');
+
+assert.ok(!html.includes('EVENTO 592'),'Rodape nao deve exibir Evento 592');
